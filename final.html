@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Forever Boonoo 💍</title>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Boonoo 💖</h1>
+
+<p id="text"></p>
+
+<div class="heart">💖</div>
+
+<img src="proposal.gif" style="width:220px; border-radius:20px; margin:15px 0;">
+
+<h2>💍 Will You Be My Wife? 💍</h2>
+
+<button id="yesBtn" onclick="sayYes()">YES 💕</button>
+<button id="noBtn" onclick="sayNo()">No 🙈</button>
+
+</div>
+
+<audio id="yesSound">
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Typing animation
+const message = `Boonoo...\n
+Through every laugh.\n
+Through every small fight.\n
+Through every misunderstanding.\n
+I still choose you.\n
+Every single time.\n
+\nToday I want to ask you something from my heart... 💖`;
+
+let i=0;
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+// Rose petals
+setInterval(()=>{
+const petal=document.createElement("div");
+petal.className="petal";
+petal.style.left=Math.random()*100+"vw";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),6000);
+},400);
+
+let yesSize = 16;
+
+function sayNo(){
+yesSize += 10;
+const yesBtn = document.getElementById("yesBtn");
+yesBtn.style.fontSize = yesSize + "px";
+yesBtn.style.padding = (12 + yesSize/2) + "px " + (30 + yesSize/2) + "px";
+
+const noBtn = document.getElementById("noBtn");
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*70+"vw";
+noBtn.style.top=Math.random()*70+"vh";
+}
+
+function sayYes(){
+
+document.getElementById("yesSound").play();
+
+// Fireworks
+for(let i=0;i<80;i++){
+const fw=document.createElement("div");
+fw.className="firework";
+fw.style.left="50%";
+fw.style.top="50%";
+fw.style.setProperty("--x",(Math.random()*500-250)+"px");
+fw.style.setProperty("--y",(Math.random()*500-250)+"px");
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+// Final screen
+setTimeout(()=>{
+document.body.innerHTML=`
+<div class="container">
+<h1>💍 SHE SAID YES 💍</h1>
+<div class="gold-name">Boonoo ❤️ Tushar</div>
+<div class="heart">💖</div>
+<p>Our forever begins now.</p>
+</div>
+`;
+},800);
+}
+
+</script>
+
+</body>
+</html>
